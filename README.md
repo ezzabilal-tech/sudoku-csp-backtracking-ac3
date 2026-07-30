@@ -62,11 +62,11 @@ Sudoku is treated as a CSP with the following components:
 
 ## 🐍 Python CLI Version
 
-The original command-line solver logic is located in [A5_Q3.py](A5_Q3.py). It runs the algorithm on Easy, Medium, Hard, and Very Hard puzzles and prints the statistics directly to the terminal.
+The original command-line solver logic is located in [sudoku_solver.py](sudoku_solver.py). It runs the algorithm on Easy, Medium, Hard, and Very Hard puzzles and prints the statistics directly to the terminal.
 
 To run the Python version:
 ```bash
-python A5_Q3.py
+python sudoku_solver.py
 ```
 
 ---
@@ -76,5 +76,5 @@ python A5_Q3.py
 - `index.html`: The structural layout for the web app UI.
 - `style.css`: Modern responsive styling and visualization animations.
 - `solver.js`: Pure JavaScript ported solver engine & UI logic.
-- `A5_Q3.py`: The original Python CLI solver script.
+- `sudoku_solver.py`: The original Python CLI solver script.
 - `README.md`: Project documentation.

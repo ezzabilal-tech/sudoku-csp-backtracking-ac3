@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSP Sudoku Solver - Backtracking + AC-3 + FC + MRV</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Sudoku CSP Solver</h1>
+        <p>Interactive web execution of a constraint satisfaction problem solver using Backtracking, AC-3 propagation, Forward Checking, and the MRV heuristic.</p>
+    </header>
+
+    <main class="main-container">
+        <!-- Left Panel: Grid & Control Inputs -->
+        <section class="left-panel">
+            <div class="sudoku-board-container">
+                <div id="sudoku-board" class="sudoku-board">
+                    <!-- Javascript will render 9x9 grid cells here -->
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="control-group">
+                    <label class="control-label" for="preset-select">Select Board Preset</label>
+                    <select id="preset-select">
+                        <option value="easy">Easy Preset</option>
+                        <option value="medium" selected>Medium Preset</option>
+                        <option value="hard">Hard Preset</option>
+                        <option value="veryHard">Very Hard Preset</option>
+                        <option value="">Custom Empty Board</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <button id="btn-solve-instantly" class="primary" title="Run the solver instantly to completion">Solve Instantly</button>
+                    <button id="btn-visualize" class="secondary" title="Animate constraint solving step-by-step">Visualize Solving</button>
+                    <button id="btn-pause" disabled title="Pause or resume step-by-step solver">Pause</button>
+                </div>
+
+                <div class="control-group">
+                    <button id="btn-reset" title="Reset the board to current preset state">Reset Preset</button>
+                    <button id="btnClear" title="Clear entire grid to custom empty state" onclick="document.getElementById('btn-clear').click()">Clear Board</button>
+                    <!-- Invisible trigger for script handler -->
+                    <button id="btn-clear" style="display: none;"></button>
+                </div>
+
+                <div class="control-group">
+                    <label class="control-label">Visualization Speed</label>
+                    <div class="slider-container">
+                        <input type="range" id="speed-slider" min="10" max="1000" step="10" value="100">
+                        <span id="speed-value">100ms</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Stats, Explanations, Legend -->
+        <section class="right-panel">
+            <!-- Stats Dashboard -->
+            <div class="panel-card">
+                <label class="control-label">Statistics Dashboard</label>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div id="stat-calls" class="value">0</div>
+                        <div class="label">Backtrack Calls</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-failures" class="value">0</div>
+                        <div class="label">Backtrack Failures</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-time" class="value">0ms</div>
+                        <div class="label">Time Elapsed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div id="stat-status" class="status-badge ready">Ready</div>
+                        <div class="label">Status</div>
+                    </div>
+                </div>
+
+                <div id="status-message" class="status-msg-box">
+                    Select a preset or click cells to edit values. Select "Solve Instantly" or "Visualize Solving".
+                </div>
+            </div>
+
+            <!-- Visualization Color Key Legend -->
+            <div class="panel-card">
+                <label class="control-label">Visualization Legend</label>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--color-select)"></div>
+                        <span>MRV Selection</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--color-try)"></div>
+                        <span>Trying Value</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--color-fc-fail)"></div>
+                        <span>FC Contradiction</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--color-ac3-fail)"></div>
+                        <span>AC-3 Contradiction</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: var(--color-success)"></div>
+                        <span>Recursive Step Success</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Explanation Section -->
+            <div class="panel-card info-section">
+                <h3>How It Works</h3>
+                <p>Sudoku is framed as a <strong>Constraint Satisfaction Problem (CSP)</strong>. The solver uses:</p>
+                <ul>
+                    <li><strong>Variables:</strong> 81 cells of the grid.</li>
+                    <li><strong>Domains:</strong> Numbers [1-9] for unassigned cells, or [digit] for clues.</li>
+                    <li><strong>Constraints:</strong> Binary inequalities between cell peers (in the same row, column, or 3x3 subgrid).</li>
+                </ul>
+                <p><strong>Heuristics &amp; Filtering:</strong></p>
+                <ul>
+                    <li><strong>MRV (Minimum Remaining Values):</strong> Selects the cell with the smallest domain size first to minimize branching.</li>
+                    <li><strong>AC-3 (Arc Consistency):</strong> Pre-emptively removes inconsistent values from neighbors whenever domains shrink, propagating constraints.</li>
+                    <li><strong>Forward Checking:</strong> Looks ahead after each assignment to ensure no peer becomes unsolvable.</li>
+                </ul>
+                <p>Verify the original Python script source logic here: <a href="A5_Q3.py" target="_blank">A5_Q3.py</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="solver.js"></script>
+</body>
+</html>
